@@ -52,11 +52,16 @@
       background-color: #005bb5;
     }
     @media (min-width: 881px) {
-      .folder-list {
+      #content .folder-list {
+        display: grid !important;
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
         gap: 18px !important;
       }
-      .folder img {
+      #content .folder {
+        width: 100% !important;
+        max-width: none !important;
+      }
+      #content .folder img {
         height: 180px !important;
       }
     }
