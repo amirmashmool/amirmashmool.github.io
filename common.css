@@ -519,6 +519,17 @@ body.dark-mode #site_menu_first,body.dark-mode #site_menu,body.dark-mode #conten
 }
 
 /* Gallery: reduce caption footprint and let photos dominate */
+#content .folder-list {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+#content .folder {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
 .folder-list {
     gap: 18px !important;
     align-items: start !important;
@@ -546,6 +557,74 @@ body.dark-mode #site_menu_first,body.dark-mode #site_menu,body.dark-mode #conten
     line-height: 1.22 !important;
     font-size: 13px !important;
     font-weight: 700 !important;
+}
+
+@media (max-width: 900px) {
+    #content .folder-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 520px) {
+    #content .folder-list {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+.gallery-modal-nav {
+    position: fixed;
+    z-index: 10001;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 50%;
+    background: rgba(0,0,0,.62);
+    color: #fff;
+    font-size: 36px;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.gallery-modal-nav[hidden] {
+    display: none !important;
+}
+
+.gallery-modal-nav:hover {
+    background: rgba(0,0,0,.85);
+}
+
+.gallery-modal-prev {
+    left: 20px;
+}
+
+.gallery-modal-next {
+    right: 20px;
+}
+
+.modal-content.gallery-navigable {
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .gallery-modal-nav {
+        width: 42px;
+        height: 42px;
+        font-size: 30px;
+    }
+
+    .gallery-modal-prev {
+        left: 8px;
+    }
+
+    .gallery-modal-next {
+        right: 8px;
+    }
 }
 
 /* Collaboration: wider cards and landscape photos, not tall portrait tiles */
