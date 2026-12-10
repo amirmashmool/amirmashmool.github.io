@@ -37,6 +37,15 @@
       font-weight: bold;
       cursor: pointer;
     }
+    @media (min-width: 881px) {
+      .folder-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 18px !important;
+      }
+      .folder img {
+        height: 180px !important;
+      }
+    }
   </style>
 </head>
 
