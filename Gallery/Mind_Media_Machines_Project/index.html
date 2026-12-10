@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../common.css">
   <link rel="stylesheet" href="../../index.css">
   <script src="../../theme.js" defer></script>
+  <script src="../../gallery-viewer.js" defer></script>
   <style>
     .modal {
       display: none;
@@ -51,7 +52,7 @@
     .back-button:hover {
       background-color: #005bb5;
     }
-    @media (min-width: 881px) {
+    @media (min-width: 901px) {
       #content .folder-list {
         display: grid !important;
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -147,7 +148,7 @@
     function syncMmmGalleryGrid() {
       const list = document.querySelector("#content .folder-list");
       if (!list) return;
-      if (window.innerWidth >= 881) {
+      if (window.innerWidth >= 901) {
         list.style.setProperty("grid-template-columns", "repeat(4, minmax(0, 1fr))", "important");
         list.style.setProperty("display", "grid", "important");
         list.querySelectorAll(".folder").forEach(function (folder) {
