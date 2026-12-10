@@ -144,6 +144,31 @@
   </div>
 
   <script>
+    function syncMmmGalleryGrid() {
+      const list = document.querySelector("#content .folder-list");
+      if (!list) return;
+      if (window.innerWidth >= 881) {
+        list.style.setProperty("grid-template-columns", "repeat(4, minmax(0, 1fr))", "important");
+        list.style.setProperty("display", "grid", "important");
+        list.querySelectorAll(".folder").forEach(function (folder) {
+          folder.style.setProperty("width", "100%", "important");
+          folder.style.setProperty("max-width", "none", "important");
+          const image = folder.querySelector("img");
+          if (image) image.style.setProperty("height", "180px", "important");
+        });
+      } else {
+        list.style.removeProperty("grid-template-columns");
+        list.querySelectorAll(".folder").forEach(function (folder) {
+          folder.style.removeProperty("width");
+          folder.style.removeProperty("max-width");
+          const image = folder.querySelector("img");
+          if (image) image.style.removeProperty("height");
+        });
+      }
+    }
+    syncMmmGalleryGrid();
+    window.addEventListener("resize", syncMmmGalleryGrid);
+
     function openModal(src) {
       document.getElementById("myModal").style.display = "block";
       document.getElementById("modalImg").src = src;
